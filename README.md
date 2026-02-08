@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Assignment Solution: The Waitlist UI
 
-## Getting Started
+#### Live Link: [https://waitlist-ui-next.vercel.app](https://waitlist-ui-next.vercel.app)
 
-First, run the development server:
+### Built With
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js (App Router)
+- TailwindCSS
+- Hosted on **Vercel**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Single page with a centered card containing a form with fields "Email" and "Reason for requesting access".
+1. Form Validation for _email_ and _reason_ fields on submitting and in real-time too.
+1. On successful submission, the form disappears and a confirmation text comes up.
+1. Mobile Responsive.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Solution
 
-## Learn More
+- **Email:**
+  - To check for valid email, I used this RegEx: `/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/`, which basically checks for an [*alphanumeric, underscore, hyphen, or a dot before*] the `@` symbol, then after the symbol, an [*alphanumeric, underscore, or hyphen*] can appear before the `.`, then finally an [*alphanumeric, underscore, or hyphen*] at the end.
 
-To learn more about Next.js, take a look at the following resources:
+  - Also, after checking if it is valid, I extract the domain from the given email address, and check against my list of `blockedDomains` to verify it doesn't belong to any of them:
+    ```
+    export const blockedDomains = [
+    "gmail.com",
+    "yahoo.com",
+    "outlook.com",
+    "hotmail.com",
+    "aol.com",
+    "icloud.com",
+    "protonmail.com",
+    ];
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Reason:**
+  - I just check if the string _(after removing the leading and trailing whitespaces)_ is empty or not, and then I check if its length is less than 20 characters.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Challenges
 
-## Deploy on Vercel
+The major challenge in this assignment was to ensure a smooth user experience while also accurately displaying errors.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+I used subtle form outline colors to indicate the correctness of the input.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Also, showing the errors leads to layout shifts. So, I implemented smooth transition for the card to expand when an error message is rendered.
+
+#### Thank you for your time.

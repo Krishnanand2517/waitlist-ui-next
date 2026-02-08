@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Waitlist",
+  title: "Waitlist - by Krishnanand Yadav",
   description: "Form to join the waitlist",
 };
 

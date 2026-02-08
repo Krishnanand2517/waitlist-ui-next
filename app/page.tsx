@@ -57,7 +57,7 @@ export default function Home() {
     <div className="flex min-h-screen items-center justify-center font-sans">
       <main className="flex min-h-screen w-full max-w-3xl flex-col justify-center items-center p-16">
         <div
-          className={`max-w-72 md:max-w-3xl md:min-w-md bg-white px-6 md:px-16 py-8 md:py-12 rounded-md drop-shadow-md shadow-black/40 transition-all duration-500 ease-out 
+          className={`max-w-72 md:max-w-3xl min-w-2xs md:min-w-md bg-white px-6 md:px-16 py-8 md:py-12 rounded-md drop-shadow-md shadow-black/40 transition-all duration-500 ease-out 
             ${submitted ? "animate-card-success" : ""}`}
         >
           <h1 className="font-bold text-xl md:text-2xl">
@@ -86,7 +86,7 @@ export default function Home() {
 
                 {/* Error Message */}
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${
+                  className={`text-sm overflow-hidden transition-all duration-300 ${
                     showEmailError
                       ? "max-h-10 opacity-100 mt-1"
                       : "max-h-0 opacity-0"
@@ -121,7 +121,7 @@ export default function Home() {
 
                 {/* Error Message */}
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${
+                  className={`text-sm overflow-hidden transition-all duration-300 ${
                     showReasonError
                       ? "max-h-10 opacity-100 mt-1"
                       : "max-h-0 opacity-0"
