@@ -56,7 +56,10 @@ export default function Home() {
   return (
     <div className="flex min-h-screen items-center justify-center font-sans">
       <main className="flex min-h-screen w-full max-w-3xl flex-col justify-center items-center p-16">
-        <div className="max-w-72 md:max-w-3xl md:min-w-md bg-white px-6 md:px-16 py-8 md:py-12 rounded-md drop-shadow-md shadow-black/40">
+        <div
+          className={`max-w-72 md:max-w-3xl md:min-w-md bg-white px-6 md:px-16 py-8 md:py-12 rounded-md drop-shadow-md shadow-black/40 transition-all duration-500 ease-out 
+            ${submitted ? "animate-card-success" : ""}`}
+        >
           <h1 className="font-bold text-xl md:text-2xl">
             Internal Tools Access
           </h1>
